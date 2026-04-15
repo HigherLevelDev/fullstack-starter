@@ -3,7 +3,7 @@ import type { Knex } from 'knex';
 exports.up = async function(knex: Knex): Promise<void> {
   await knex.schema.createTable('files', (table) => {
     table.string('id').primary();
-    table.string('user_id').notNullable().references('id').inTable('users').onDelete('CASCADE');
+    table.string('user_id').notNullable().index();
     table.string('original_name').notNullable();
     table.string('file_name').notNullable();
     table.string('file_path').notNullable();
